@@ -2,19 +2,50 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { signUp } from "@/lib/auth";
 
 export default function RegisterPage() {
   const router = useRouter();
 
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
   const [loading, setLoading] = useState(false);
 
-  const handleRegister = () => {
-    setLoading(true);
+  const handleRegister = async () => {
+    if (!fullName || !email || !password) {
+      alert("Please fill all fields");
+      return;
+    }
 
-    setTimeout(() => {
-      alert("Account Created Successfully");
+    try {
+      setLoading(true);
+
+      const { error } = await signUp(
+        email,
+        password
+      );
+
+      if (error) {
+        alert(error.message);
+        return;
+      }
+
+      alert(
+        "Account created successfully. You can now log in."
+      );
+
       router.push("/login");
-    }, 1000);
+    } catch (err) {
+      console.error(err);
+
+      alert(
+        "Something went wrong. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -25,16 +56,29 @@ export default function RegisterPage() {
         </h1>
 
         <input
+          value={fullName}
+          onChange={(e) =>
+            setFullName(e.target.value)
+          }
           placeholder="Full Name"
           className="mb-4 w-full rounded-lg border p-3"
         />
 
         <input
+          value={email}
+          onChange={(e) =>
+            setEmail(e.target.value)
+          }
           placeholder="Email"
+          type="email"
           className="mb-4 w-full rounded-lg border p-3"
         />
 
         <input
+          value={password}
+          onChange={(e) =>
+            setPassword(e.target.value)
+          }
           placeholder="Password"
           type="password"
           className="mb-4 w-full rounded-lg border p-3"
@@ -42,7 +86,8 @@ export default function RegisterPage() {
 
         <button
           onClick={handleRegister}
-          className="w-full rounded-lg bg-green-600 p-3 text-white"
+          disabled={loading}
+          className="w-full rounded-lg bg-green-600 p-3 text-white hover:bg-green-700 disabled:opacity-50"
         >
           {loading
             ? "Creating..."

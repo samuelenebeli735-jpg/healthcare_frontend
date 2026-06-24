@@ -10,12 +10,13 @@ export default function HomePage() {
           </p>
 
           <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
-            Book appointments, check in virtually, and follow your queue in one place.
+            Book appointments, check in virtually, and follow your queue in one
+            place.
           </h1>
 
           <p className="mt-6 max-w-2xl text-lg text-slate-600">
-            A simple student healthcare frontend for appointment booking, virtual queue tracking,
-            notifications, check-in, and visit history.
+            A simple student healthcare frontend for appointment booking,
+            virtual queue tracking, notifications, check-in, and visit history.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-4">
@@ -25,12 +26,14 @@ export default function HomePage() {
             >
               Login
             </Link>
+
             <Link
               href="/register"
               className="rounded-xl border border-slate-300 bg-white px-6 py-3 font-medium text-slate-900 transition hover:bg-slate-100"
             >
               Register
             </Link>
+
             <Link
               href="/dashboard"
               className="rounded-xl bg-slate-900 px-6 py-3 font-medium text-white transition hover:bg-slate-800"
@@ -41,25 +44,35 @@ export default function HomePage() {
         </div>
 
         <div className="mt-16 grid gap-6 md:grid-cols-3">
-          {[
-            {
-              title: "Book Appointment",
-              desc: "Choose a service, date, and time slot.",
-            },
-            {
-              title: "Virtual Check-In",
-              desc: "Mark your arrival without standing in a physical line.",
-            },
-            {
-              title: "Live Queue",
-              desc: "See your queue position and expected waiting time.",
-            },
-          ].map((item) => (
-            <div key={item.title} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-              <h2 className="text-xl font-semibold">{item.title}</h2>
-              <p className="mt-2 text-slate-600">{item.desc}</p>
+          <Link href="/appointments">
+            <div className="cursor-pointer rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 transition hover:shadow-lg">
+              <h2 className="text-xl font-semibold">Book Appointment</h2>
+
+              <p className="mt-2 text-slate-600">
+                Choose a service, date, and time slot.
+              </p>
             </div>
-          ))}
+          </Link>
+
+          <Link href="/checkin">
+            <div className="cursor-pointer rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 transition hover:shadow-lg">
+              <h2 className="text-xl font-semibold">Virtual Check-In</h2>
+
+              <p className="mt-2 text-slate-600">
+                Mark your arrival without standing in a physical line.
+              </p>
+            </div>
+          </Link>
+
+          <Link href="/queue">
+            <div className="cursor-pointer rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 transition hover:shadow-lg">
+              <h2 className="text-xl font-semibold">Live Queue</h2>
+
+              <p className="mt-2 text-slate-600">
+                See your queue position and expected waiting time.
+              </p>
+            </div>
+          </Link>
         </div>
       </section>
     </main>

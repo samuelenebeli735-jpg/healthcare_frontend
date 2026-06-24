@@ -49,7 +49,7 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="h-screen w-64 border-r bg-slate-900 text-white">
+    <aside className="sticky top-0 h-screen w-64 border-r bg-slate-900 text-white">
       <div className="border-b border-slate-700 p-6">
         <h2 className="text-xl font-bold">
           SHMS

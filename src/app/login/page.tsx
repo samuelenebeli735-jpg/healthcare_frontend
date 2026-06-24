@@ -1,53 +1,50 @@
-import Link from "next/link";
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
+  const router = useRouter();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleLogin = () => {
+    setLoading(true);
+
+    setTimeout(() => {
+      router.push("/dashboard");
+    }, 1000);
+  };
+
   return (
-    <main className="min-h-screen bg-slate-50 px-6 py-12 text-slate-900">
-      <div className="mx-auto flex min-h-[calc(100vh-6rem)] max-w-md items-center">
-        <div className="w-full rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
-          <h1 className="text-3xl font-bold">Login</h1>
-          <p className="mt-2 text-slate-600">Sign in to access your dashboard.</p>
+    <main className="flex min-h-screen items-center justify-center bg-slate-100">
+      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow">
+        <h1 className="mb-6 text-center text-3xl font-bold">Login</h1>
 
-          <form className="mt-8 space-y-4">
-            <div>
-              <label htmlFor="email" className="mb-2 block text-sm font-medium">
-                Email
-              </label>
-              <input
-                id="email"
-                type="email"
-                placeholder="you@example.com"
-                className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-blue-500"
-              />
-            </div>
+        <input
+          type="email"
+          placeholder="Email"
+          className="mb-4 w-full rounded-lg border p-3"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
 
-            <div>
-              <label htmlFor="password" className="mb-2 block text-sm font-medium">
-                Password
-              </label>
-              <input
-                id="password"
-                type="password"
-                placeholder="••••••••"
-                className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-blue-500"
-              />
-            </div>
+        <input
+          type="password"
+          placeholder="Password"
+          className="mb-4 w-full rounded-lg border p-3"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
 
-            <button
-              type="button"
-              className="w-full rounded-xl bg-blue-600 px-4 py-3 font-medium text-white transition hover:bg-blue-700"
-            >
-              Login
-            </button>
-          </form>
-
-          <p className="mt-6 text-sm text-slate-600">
-            Don&apos;t have an account?{" "}
-            <Link href="/register" className="font-medium text-blue-600 hover:underline">
-              Register
-            </Link>
-          </p>
-        </div>
+        <button
+          onClick={handleLogin}
+          className="w-full rounded-lg bg-blue-600 p-3 text-white"
+        >
+          {loading ? "Logging in..." : "Login"}
+        </button>
       </div>
     </main>
   );

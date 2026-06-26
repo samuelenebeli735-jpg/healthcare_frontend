@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { supabase } from "@/lib/supabase";
 
 export default function AppointmentsPage() {
   const router = useRouter();
@@ -19,38 +20,60 @@ export default function AppointmentsPage() {
   const [date, setDate] = useState("");
   const [time, setTime] = useState(timeSlots[0]);
   const [reason, setReason] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleAppointment = () => {
+  const handleAppointment = async () => {
     if (!date) {
       alert("Please select a date");
       return;
     }
 
-    const newAppointment = {
-      id: Date.now(),
-      service,
-      doctor,
-      date,
-      time,
-      reason,
-      status: "Confirmed",
-      createdAt: new Date().toISOString(),
-    };
+    try {
+      setLoading(true);
 
-    const existingAppointments = JSON.parse(
-      localStorage.getItem("appointments") || "[]"
-    );
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
 
-    existingAppointments.push(newAppointment);
+      if (!user) {
+        alert("Please login first");
+        return;
+      }
 
-    localStorage.setItem(
-      "appointments",
-      JSON.stringify(existingAppointments)
-    );
+      const { error } = await supabase
+        .from("appointments")
+        .insert([
+  {
+    user_id: user.id,
+    service,
+    doctor,
+    appointment_date: date,
+    appointment_time: time,
+    reason,
+  },
+]);
 
-    alert("Appointment booked successfully!");
+      if (error) {
+        alert(error.message);
+        return;
+      }
 
-    router.push("/history");
+      alert("Appointment booked successfully!");
+
+      setService("General Clinic");
+      setDoctor("Any Available Doctor");
+      setDate("");
+      setTime(timeSlots[0]);
+      setReason("");
+
+      router.push("/history");
+    } catch (error) {
+      console.error(error);
+
+      alert("Something went wrong");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -151,9 +174,12 @@ export default function AppointmentsPage() {
             <div className="md:col-span-2">
               <button
                 type="submit"
-                className="rounded-lg bg-blue-600 px-6 py-3 text-white hover:bg-blue-700"
+                disabled={loading}
+                className="rounded-lg bg-blue-600 px-6 py-3 text-white hover:bg-blue-700 disabled:opacity-50"
               >
-                Confirm Appointment
+                {loading
+                  ? "Booking..."
+                  : "Confirm Appointment"}
               </button>
             </div>
           </form>

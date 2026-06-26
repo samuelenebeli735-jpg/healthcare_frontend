@@ -1,16 +1,25 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { signOut } from "@/lib/auth";
 
 export default function Navbar() {
   const router = useRouter();
 
-  const handleLogout = () => {
-    localStorage.clear();
+  const handleLogout = async () => {
+    try {
+      await signOut();
 
-    alert("Logged out successfully");
+      localStorage.clear();
 
-    router.push("/login");
+      alert("Logged out successfully");
+
+      router.push("/login");
+    } catch (error) {
+      console.error(error);
+
+      alert("Logout failed");
+    }
   };
 
   return (
